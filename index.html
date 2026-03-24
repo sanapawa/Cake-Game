@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#3b0764">
+  <title>Comfy Cakes 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       ROTATE PROMPT (portrait only)
+  ════════════════════════════════ -->
+  <div id="rotate-prompt">
+    <div class="rot-icon">📱</div>
+    <p>Rotate your phone to play Comfy Cakes!</p>
+  </div>
+
+  <!-- ════════════════════════════════
+       MAIN GAME ROOT (landscape box)
+  ════════════════════════════════ -->
+  <div id="root">
+    <div id="layout">
+
+      <!-- ══════════ TOP BAR ══════════ -->
+      <div id="topbar">
+        <div class="tb-title">🎂 Comfy Cakes</div>
+
+        <div id="order-strip">
+          <div class="os-lbl">📋 Order:</div>
+          <!-- Filled by JS -->
+        </div>
+
+        <div id="timer-wrap">
+          <div id="timer-num">40s</div>
+          <div id="timer-track">
+            <div id="timer-fill" style="width:100%"></div>
+          </div>
+        </div>
+
+        <div class="badge badge-level"  id="b-level">Lv 1</div>
+        <div class="badge badge-streak" id="b-streak">🔥0</div>
+        <div class="badge badge-score"  id="b-score">0 pts</div>
+      </div>
+
+      <!-- ══════════ LEFT PANEL ══════════ -->
+      <div id="left-panel">
+        <div class="tab-strip" id="left-tabs"></div>
+        <div id="left-btns"></div>
+      </div>
+
+      <!-- ══════════ CENTER KITCHEN ══════════ -->
+      <div id="kitchen">
+
+        <!-- Background -->
+        <div id="kitchen-bg">
+          <div class="wall-decor"></div>
+        </div>
+
+        <!-- Purble Character -->
+        <div id="purble">
+          <svg viewBox="0 0 56 66" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ears -->
+            <ellipse cx="12" cy="17" rx="7" ry="9" fill="#9333ea"/>
+            <ellipse cx="12" cy="17" rx="4" ry="6" fill="#c084fc"/>
+            <ellipse cx="44" cy="17" rx="7" ry="9" fill="#9333ea"/>
+            <ellipse cx="44" cy="17" rx="4" ry="6" fill="#c084fc"/>
+            <!-- Head -->
+            <circle cx="28" cy="24" r="19" fill="#9333ea"/>
+            <circle cx="28" cy="24" r="16" fill="#c084fc"/>
+            <!-- Head sheen -->
+            <ellipse cx="22" cy="14" rx="7" ry="5" fill="rgba(255,255,255,0.22)" transform="rotate(-20,22,14)"/>
+            <!-- Eye whites -->
+            <ellipse cx="20" cy="21" rx="5.5" ry="6" fill="white"/>
+            <ellipse cx="36" cy="21" rx="5.5" ry="6" fill="white"/>
+            <!-- Pupils -->
+            <circle cx="21" cy="22" r="3.5" fill="#1e1b4b"/>
+            <circle cx="37" cy="22" r="3.5" fill="#1e1b4b"/>
+            <!-- Eye shine -->
+            <circle cx="22" cy="20.5" r="1.4" fill="white"/>
+            <circle cx="38" cy="20.5" r="1.4" fill="white"/>
+            <!-- Dynamic eye arcs (set by JS) -->
+            <path id="purble-eye-l" d="" stroke="#1e1b4b" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path id="purble-eye-r" d="" stroke="#1e1b4b" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Cheeks -->
+            <ellipse cx="14" cy="28" rx="5" ry="3.5" fill="#f9a8d4" opacity="0.65"/>
+            <ellipse cx="42" cy="28" rx="5" ry="3.5" fill="#f9a8d4" opacity="0.65"/>
+            <!-- Mouth (set by JS) -->
+            <path id="purble-mouth" d="M21 33 Q28 36 35 33" stroke="#7e22ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Body -->
+            <ellipse cx="28" cy="52" rx="17" ry="14" fill="#9333ea"/>
+            <ellipse cx="28" cy="51" rx="14" ry="11" fill="#c084fc"/>
+            <!-- Belly sheen -->
+            <ellipse cx="24" cy="46" rx="6" ry="4" fill="rgba(255,255,255,0.18)" transform="rotate(-15,24,46)"/>
+            <!-- Feet -->
+            <ellipse cx="19" cy="63" rx="8" ry="5" fill="#7e22ce"/>
+            <ellipse cx="37" cy="63" rx="8" ry="5" fill="#7e22ce"/>
+            <!-- Arms -->
+            <ellipse cx="10" cy="48" rx="5" ry="8" fill="#9333ea" transform="rotate(20,10,48)"/>
+            <ellipse cx="46" cy="48" rx="5" ry="8" fill="#9333ea" transform="rotate(-20,46,48)"/>
+          </svg>
+        </div>
+
+        <!-- Speech bubble -->
+        <div id="bubble"></div>
+
+        <!-- Cake Assembly -->
+        <div id="cake-wrap">
+          <div id="cake-stack"></div>
+          <div id="cake-plate"></div>
+        </div>
+
+        <!-- Conveyor Belt -->
+        <div id="conveyor">
+          <div id="belt"></div>
+          <div class="belt-sheen"></div>
+          <!-- Rollers added by JS -->
+        </div>
+
+      </div><!-- #kitchen -->
+
+      <!-- ══════════ RIGHT PANEL ══════════ -->
+      <div id="right-panel">
+        <div class="tab-strip" id="right-tabs"></div>
+        <div id="right-btns"></div>
+      </div>
+
+    </div><!-- #layout -->
+  </div><!-- #root -->
+
+  <!-- ════════════════════════════════
+       RESULT POPUP
+  ════════════════════════════════ -->
+  <div id="result-overlay" role="dialog" aria-modal="true">
+    <div class="rcard">
+      <span class="re" id="re">🎉</span>
+      <div class="rt w" id="rt">PERFECT!</div>
+      <div class="rstar" id="rstar">⭐⭐⭐</div>
+      <p class="rmsg" id="rmsg"></p>
+      <div class="rgrid">
+        <div class="rcell">
+          <div class="rcn" id="rpts">+0</div>
+          <div class="rcl">Points</div>
+        </div>
+        <div class="rcell">
+          <div class="rcn" id="rtotal">0</div>
+          <div class="rcl">Total</div>
+        </div>
+        <div class="rcell">
+          <div class="rcn" id="rstreak">0🔥</div>
+          <div class="rcl">Streak</div>
+        </div>
+      </div>
+      <button class="rnext" onclick="nextRound()">Next Order ➡️</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
